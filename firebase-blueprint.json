@@ -1,0 +1,256 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 200 },
+        "instituicao": { "type": "string", "maxLength": 200 },
+        "curso": { "type": "string", "maxLength": 150 },
+        "areaCurso": { "type": "string", "maxLength": 100 },
+        "semestre": { "type": "string", "maxLength": 50 },
+        "metaHorasComplementares": { "type": "number" },
+        "horasIniciais": { "type": "number" },
+        "plano": { "type": "string", "maxLength": 50 },
+        "dataAceiteTermos": { "type": "string", "maxLength": 50 },
+        "criadoEm": { "type": "string", "maxLength": 50 },
+        "metaHorasSemanais": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["nome", "email"]
+    },
+    "Disciplina": {
+      "title": "Disciplina",
+      "description": "University subject/discipline enrolled by the student",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string", "maxLength": 200 },
+        "professor": { "type": "string", "maxLength": 150 },
+        "cor": { "type": "string", "maxLength": 50 },
+        "periodo": { "type": "string", "maxLength": 50 },
+        "criadaEm": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["nome", "cor"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Course material with extracted pages, summary, glossary, and core concepts",
+      "type": "object",
+      "properties": {
+        "titulo": { "type": "string", "maxLength": 250 },
+        "caminhoArquivo": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "maxLength": 50 },
+        "mensagemErro": { "type": "string", "maxLength": 1000 },
+        "paginas": { "type": "array" },
+        "resumo": { "type": "array" },
+        "glossario": { "type": "array" },
+        "conceitosPrincipais": { "type": "array" },
+        "criadoEm": { "type": "string", "maxLength": 50 },
+        "tipo": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["titulo", "status"]
+    },
+    "RespostaTreino": {
+      "title": "RespostaTreino",
+      "description": "Records student practice questions answers with topic and result",
+      "type": "object",
+      "properties": {
+        "topico": { "type": "string", "maxLength": 200 },
+        "acertou": { "type": "boolean" },
+        "questaoId": { "type": "string", "maxLength": 100 },
+        "disciplinaId": { "type": "string", "maxLength": 100 },
+        "materialId": { "type": "string", "maxLength": 100 },
+        "criadaEm": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["topico", "acertou", "criadaEm"]
+    },
+    "ConversaItem": {
+      "title": "ConversaItem",
+      "description": "Historical message from Socratic tutor conversation",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string", "maxLength": 20 },
+        "text": { "type": "string", "maxLength": 10000 },
+        "timestamp": { "type": "number" },
+        "modoPro": { "type": "boolean" },
+        "sources": { "type": "array" }
+      },
+      "required": ["sender", "text", "timestamp"]
+    },
+    "Prova": {
+      "title": "Prova",
+      "description": "Exam scheduled for a discipline",
+      "type": "object",
+      "properties": {
+        "titulo": { "type": "string", "maxLength": 200 },
+        "data": { "type": "string", "maxLength": 50 },
+        "topicos": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["titulo", "data", "createdAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced repetition card",
+      "type": "object",
+      "properties": {
+        "pergunta": { "type": "string", "maxLength": 2000 },
+        "resposta": { "type": "string", "maxLength": 3000 },
+        "topico": { "type": "string", "maxLength": 200 },
+        "disciplina": { "type": "string", "maxLength": 200 },
+        "origem": { "type": "string", "maxLength": 300 },
+        "faseRevisao": { "type": "number" },
+        "proximaRevisao": { "type": "string", "maxLength": 50 },
+        "intervalo": { "type": "number" },
+        "repeticoes": { "type": "number" },
+        "facilidade": { "type": "number" },
+        "criadoEm": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["pergunta", "resposta", "topico"]
+    },
+    "PerfilStats": {
+      "title": "PerfilStats",
+      "description": "Aggregated user stats including mastered topics, error topics, and monthly tutor usage limit",
+      "type": "object",
+      "properties": {
+        "topicosDominados": { "type": "array" },
+        "topicosComErro": { "type": "array" },
+        "contagemUsoMensal": { "type": "number" },
+        "mesReferencia": { "type": "string", "maxLength": 20 },
+        "xp": { "type": "number" },
+        "nivel": { "type": "number" },
+        "totalCardsRevisados": { "type": "number" },
+        "streakDias": { "type": "number" },
+        "ultimoDiaEstudo": { "type": "string", "maxLength": 50 },
+        "conquistas": { "type": "array" },
+        "totalTarefasConcluidas": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["contagemUsoMensal", "mesReferencia", "updatedAt"]
+    },
+    "PlanoEstudoDoc": {
+      "title": "PlanoEstudoDoc",
+      "description": "Weekly automated study plan generated by Organizador agent",
+      "type": "object",
+      "properties": {
+        "titulo": { "type": "string", "maxLength": 200 },
+        "resumo": { "type": "string", "maxLength": 1000 },
+        "semana": { "type": "array" },
+        "dicas": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["titulo", "resumo", "updatedAt"]
+    },
+    "Periodo": {
+      "title": "Periodo",
+      "description": "Academic semester or period (e.g. 2026.2, 3º período)",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string", "maxLength": 100 },
+        "dataInicio": { "type": "string", "maxLength": 50 },
+        "dataFim": { "type": "string", "maxLength": 50 },
+        "atual": { "type": "boolean" },
+        "criadoEm": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["nome", "atual"]
+    },
+    "NotificacaoItem": {
+      "title": "NotificacaoItem",
+      "description": "Notification history entry for upcoming exams and flashcard reviews",
+      "type": "object",
+      "properties": {
+        "tipo": { "type": "string", "maxLength": 50 },
+        "titulo": { "type": "string", "maxLength": 200 },
+        "mensagem": { "type": "string", "maxLength": 1000 },
+        "lida": { "type": "boolean" },
+        "metadata": { "type": "object" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["tipo", "titulo", "mensagem", "createdAt"]
+    },
+    "FCMNotificationSettings": {
+      "title": "FCMNotificationSettings",
+      "description": "Push notification preferences and FCM token mapping",
+      "type": "object",
+      "properties": {
+        "fcmToken": { "type": "string", "maxLength": 500 },
+        "notificarProvas": { "type": "boolean" },
+        "notificarRevisoes": { "type": "boolean" },
+        "somHabilitado": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["notificarProvas", "notificarRevisoes", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Student messages and contact form submissions",
+      "type": "object",
+      "properties": {
+        "tipo": { "type": "string", "maxLength": 50 },
+        "nome": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 200 },
+        "mensagem": { "type": "string", "maxLength": 5000 },
+        "criadoEm": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["tipo", "nome", "email", "mensagem"]
+    }
+  },
+  "firestore": {
+    "/feedbacks/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "Public contact form feedback submissions"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores basic student profile"
+    },
+    "/users/{userId}/disciplinas/{disciplinaId}": {
+      "schema": "Disciplina",
+      "description": "Disciplines created by student"
+    },
+    "/users/{userId}/disciplinas/{disciplinaId}/materiais/{materialId}": {
+      "schema": "Material",
+      "description": "Course materials, PDFs and extracted summaries"
+    },
+    "/users/{userId}/disciplinas/{disciplinaId}/provas/{provaId}": {
+      "schema": "Prova",
+      "description": "Upcoming exams and tests"
+    },
+    "/users/{userId}/disciplinas/{disciplinaId}/cards/{cardId}": {
+      "schema": "Flashcard",
+      "description": "Spaced repetition flashcards"
+    },
+    "/users/{userId}/disciplinas/{disciplinaId}/conversas/{conversaId}": {
+      "schema": "ConversaItem",
+      "description": "Tutor chat message history"
+    },
+    "/users/{userId}/disciplinas/{disciplinaId}/respostas/{respostaId}": {
+      "schema": "RespostaTreino",
+      "description": "Recorded answers from practice questions with topic"
+    },
+    "/users/{userId}/perfil/{statsDoc}": {
+      "schema": "PerfilStats",
+      "description": "Student stats and monthly usage tracker"
+    },
+    "/users/{userId}/perfil/{planoDoc}": {
+      "schema": "PlanoEstudoDoc",
+      "description": "Persisted automatic weekly study plan"
+    },
+    "/users/{userId}/notificacoes/{notificacaoId}": {
+      "schema": "NotificacaoItem",
+      "description": "Logged push and in-app alerts for exams and study reviews"
+    },
+    "/users/{userId}/periodos/{periodoId}": {
+      "schema": "Periodo",
+      "description": "Academic periods/semesters of the student"
+    },
+    "/users/{userId}/fcmTokens/{tokenId}": {
+      "schema": "FCMNotificationSettings",
+      "description": "Registered FCM push notification device tokens"
+    }
+  }
+}

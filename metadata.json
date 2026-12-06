@@ -1,0 +1,6 @@
+{
+  "name": "Estuda.ai",
+  "description": "Assistente de estudos universitário com IA, repetição espaçada (SM-2), Google Calendar e notificações push via Firebase Cloud Messaging para provas e revisões.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
